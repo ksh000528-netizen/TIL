@@ -1,0 +1,37 @@
+# 맥이 꺼져 있어서 오늘 커밋이 없을 때, GitHub 서버가 대신 학습노트를 하나 커밋한다.
+# 맥의 23:00 자동 실행 / "/오늘" 스킬이 먼저 커밋했다면 아무것도 하지 않는다.
+name: daily-backup
+
+on:
+  schedule:
+    - cron: '15 14 * * *'   # 매일 23:15 (한국시간) = 14:15 UTC
+  workflow_dispatch:         # Actions 탭에서 수동 실행 가능
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 오늘 커밋이 없으면 대기열에서 노트 하나 커밋
+        run: |
+          TODAY=$(date +%Y-%m-%d)
+          LAST=$(git log -1 --format=%cd --date=format-local:%Y-%m-%d)
+          if [ "$LAST" = "$TODAY" ]; then echo "오늘 이미 커밋 있음 → 건너뜀"; exit 0; fi
+
+          NEXT=$(ls .queue/*.md 2>/dev/null | sort | head -1)
+          if [ -z "$NEXT" ]; then echo "::warning::대기열이 비었어요. 맥에서 scripts/make-queue.sh 실행 필요"; exit 0; fi
+
+          TOPIC=$(head -1 "$NEXT" | sed 's/^# {{DATE}} | //')
+          mkdir -p AI
+          sed "s/{{DATE}}/$TODAY/" "$NEXT" > "AI/$TODAY.md"
+          git rm -q "$NEXT"
+          git add AI
+          git -c user.name="김승현" -c user.email="ksh000528@gmail.com" commit -q -m "AI: $TOPIC"
+          git push
+          echo "커밋 완료: $TOPIC (남은 대기열 $(ls .queue/*.md 2>/dev/null | wc -l)개)"

@@ -19,6 +19,9 @@ echo "\n===== $(date '+%F %T') =====" >> "$LOG"
 
 notify() { osascript -e "display notification \"$1\" with title \"🌱 TIL 잔디\"" 2>/dev/null; }
 
+# GitHub Actions가 맥 대신 올린 커밋이 있을 수 있으니 먼저 받아온다
+git pull -q --rebase --autostash origin main >> "$LOG" 2>&1 || echo "pull 실패(오프라인?)" >> "$LOG"
+
 # 이미 오늘 커밋했으면 종료 (Mac이 잠자다 깨서 중복 실행되는 경우 대비)
 if [[ -z "$FORCE" ]] && git log -1 --format=%cd --date=format:%Y-%m-%d 2>/dev/null | grep -q "$TODAY"; then
   echo "오늘 이미 커밋됨 → 건너뜀" >> "$LOG"; exit 0
@@ -63,12 +66,20 @@ if ! git diff --cached --quiet; then
   git commit -q -m "$AREAS: $TODAY 학습 기록 ($FILES 등 ${COUNT}개 파일)" >> "$LOG" 2>&1
   MSG="$AREAS 공부 내용을 커밋했어요"
 else
-  # 2) AI 학습노트 생성 (topics.txt 를 순서대로 진행)
+  # 2) AI 학습노트: 미리 만든 대기열(.queue)에서 꺼내고, 비었으면 Claude로 새로 생성
+  OUT="$REPO/AI/$TODAY.md"
+  mkdir -p "$REPO/AI"
+  NEXT=$(ls "$REPO/.queue"/*.md 2>/dev/null | sort | head -1)
+  if [[ -n "$NEXT" ]]; then
+    TOPIC=$(head -1 "$NEXT" | sed 's/^# {{DATE}} | //')
+    sed "s/{{DATE}}/$TODAY/" "$NEXT" > "$OUT"
+    git rm -q "$NEXT"
+    LEFT=$(ls "$REPO/.queue"/*.md 2>/dev/null | wc -l | tr -d ' ')
+    (( LEFT < 7 )) && notify "📚 노트 대기열이 ${LEFT}개 남았어요 — scripts/make-queue.sh 실행 추천"
+  else
   N=$(ls "$REPO/AI"/*.md 2>/dev/null | wc -l | tr -d ' ')
   TOTAL=$(grep -c . "$S/topics.txt")
   TOPIC=$(grep . "$S/topics.txt" | sed -n "$(( N % TOTAL + 1 ))p")
-  OUT="$REPO/AI/$TODAY.md"
-  mkdir -p "$REPO/AI"
 
   claude -p "너는 AI 엔지니어 취업을 준비하는 학생의 스터디 파트너야.
 주제: \"$TOPIC\"
@@ -79,7 +90,8 @@ else
 ## 실무/프로젝트 적용 포인트
 ## 면접 예상 질문 3개 (답은 <details>로 접기)
 ## 오늘의 한 줄 정리
-설명 문장 없이 마크다운 본문만 출력해." > "$OUT" 2>> "$LOG"
+설명 문장 없이 마크다운 본문만 출력해." < /dev/null > "$OUT" 2>> "$LOG"
+  fi
 
   if [ ! -s "$OUT" ]; then
     rm -f "$OUT"; echo "노트 생성 실패" >> "$LOG"

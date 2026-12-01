@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min,js"></script>
+
+    <div id="app">
+        <input v-model="userName" type="text" placeholder="Enter Name">
+        <p>지우고 영문으로 천천히 작성: {{ userName }}</p>
+        <p>예상되는 나이: {{ userAge }}</p>
+    </div>
+
+    <script>
+        const { createApp, ref, watch } = Vue;
+
+        const app = createApp({
+            setup() {
+                const userName = ref(''); // 초기 이름은 빈 문자열
+                const userAge = ref(null); // 예측되는 나이
+
+                // userName이 변경될 때마다 API를 호출하는 watch
+                watch(userName, (newName) => {
+                    
+                    console.log(`${newName}`);
+
+                    axios.get(`https://api.agify.io?name=${newName}`)
+                    .then(response => {
+                        // 예측된 나이를 userAge에 저장
+                        userAge.value = response.data.age;
+                    })
+                    .catch(error => {
+                        console.error('삐삐빅 에러:', error);
+                        userAge.value = null;
+                    });
+                });
+
+                return {
+                    userName,
+                    userAge,
+                };
+            }
+        });
+
+        app.mount("#app");
+    </script>
+</body>
+</html>

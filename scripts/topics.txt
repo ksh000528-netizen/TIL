@@ -1,0 +1,48 @@
+LLM 기초: 토큰화(Tokenization)와 토큰 수가 비용·성능에 미치는 영향
+LLM 기초: Transformer와 Self-Attention 직관적으로 이해하기
+LLM 기초: Temperature, Top-p 등 샘플링 파라미터
+프롬프트 엔지니어링: Zero-shot, Few-shot, Chain-of-Thought
+프롬프트 엔지니어링: 시스템 프롬프트와 역할 설계
+프롬프트 엔지니어링: 구조화된 출력(JSON) 강제하기
+LLM API: 메시지 구조와 멀티턴 대화 관리
+LLM API: 스트리밍 응답 처리
+LLM API: Tool Use(Function Calling)의 동작 원리
+LangChain: 핵심 구성요소 개요 (Model, Prompt, Parser)
+LangChain: LCEL과 파이프(|) 연산자로 체인 만들기
+LangChain: PromptTemplate과 ChatPromptTemplate
+LangChain: Output Parser (StrOutputParser, PydanticOutputParser)
+LangChain: Runnable 인터페이스 (invoke, batch, stream)
+LangChain: RunnableParallel과 RunnablePassthrough
+LangChain: 대화 메모리(Message History) 관리
+LangChain: Tool 정의와 Agent 기초
+RAG: RAG가 필요한 이유와 전체 파이프라인
+RAG: Document Loader로 다양한 문서 불러오기
+RAG: Text Splitter와 chunk_size / chunk_overlap 정하기
+RAG: 임베딩(Embedding)의 개념과 코사인 유사도
+RAG: 벡터 DB 비교 (FAISS, Chroma, pgvector)
+RAG: Retriever 종류와 검색 파라미터(k, score_threshold)
+RAG: MMR(Maximal Marginal Relevance) 검색
+RAG: Hybrid Search (BM25 + 벡터 검색)
+RAG: Re-ranking으로 검색 품질 올리기
+RAG: Multi-Query Retriever와 질의 확장
+RAG: Parent Document Retriever
+RAG: 답변 품질 평가 (Faithfulness, Relevance)
+RAG: 환각(Hallucination) 줄이는 프롬프트 전략
+LangGraph: LangChain 체인과 LangGraph의 차이
+LangGraph: StateGraph, Node, Edge 기본 구조
+LangGraph: State 정의 (TypedDict, Annotated, reducer)
+LangGraph: 조건부 엣지(Conditional Edge)로 분기하기
+LangGraph: ToolNode와 ReAct 에이전트 구현
+LangGraph: Checkpointer로 대화 상태 저장하기
+LangGraph: Human-in-the-loop (interrupt)
+LangGraph: 서브그래프(Subgraph) 구성
+LangGraph: 멀티 에이전트 패턴 (Supervisor)
+LangGraph: Self-RAG / Corrective RAG 그래프 설계
+LLM 서비스: FastAPI로 LLM API 서버 만들기
+LLM 서비스: Vue 프론트엔드에서 스트리밍 응답 표시하기
+LLM 서비스: 비용 최적화 (캐싱, 모델 선택)
+LLM 서비스: LangSmith로 트레이싱과 디버깅
+LLM 서비스: 프롬프트 인젝션과 보안
+면접 대비: RAG vs Fine-tuning 언제 무엇을 쓰나
+면접 대비: 에이전트 설계 시 고려할 점
+면접 대비: 내 RAG 프로젝트를 설명하는 법

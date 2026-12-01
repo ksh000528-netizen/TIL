@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <div id="app">
+        <h2>Big items</h2>
+        <p v-for="item in big_item" :key="item.id">{{ item.text }}</p>
+
+        <h2>Small items</h2>
+        <p v-for="item in small_item" :key="item.id">{{item.text}}</p>
+        <h1> 16기 5반 화이팅 </h1>
+    </div>
+
+    <script>
+        const { createApp, ref, computed } = Vue;
+
+        const app = createApp({
+            setup() {
+                const arr = ref([
+                    {id: 1, text: '1번 item'},
+                    {id: 2, text: '2번 item'},
+                    {id: 3, text: '3번 item'},
+                    {id: 4, text: '4번 item'},
+                    {id: 5, text: '5번 item'},
+                ]);
+
+                const small_item = computed(() => {
+                    return arr.value.filter((i) => i.id < 3);
+                });
+
+                const big_item = computed(() => {
+                    return arr.value.filter((i) => i.id >= 3);
+                });
+
+                return {
+                    small_item,
+                    big_item,
+                };
+            }
+        });
+
+        app.mount('#app');
+    </script>
+</body>
+</html>

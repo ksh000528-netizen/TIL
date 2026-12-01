@@ -1,0 +1,15 @@
+# 🌱 TIL (Today I Learned)
+
+매일 공부한 내용을 기록하는 저장소입니다.
+
+| 폴더 | 내용 |
+|------|------|
+| [`Vue/`](./Vue) | Vue 3 실습 코드 (Composition API, computed, watch, API 연동 등) |
+| [`AI/`](./AI) | LLM · LangChain · RAG · LangGraph 학습노트 (Claude와 함께 정리한 스터디 카드 + 면접 질문) |
+
+## 학습 로드맵
+- [x] Vue 3 기초 — reactivity, computed, watch, axios 연동
+- [ ] LLM 기초 & 프롬프트 엔지니어링
+- [ ] LangChain (LCEL, Runnable, Agent)
+- [ ] RAG 파이프라인 (Splitter, Embedding, Retriever, Re-ranking)
+- [ ] LangGraph (StateGraph, Tool 에이전트, Multi-agent)

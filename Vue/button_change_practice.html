@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <div id="app">
+        
+        <h2>Items List</h2>
+        <p v-for="item in items" :key="item.id">{{ item.text }}</p>
+
+        <button @click="addItem">아이템 추가버튼</button>
+        <button @click="removeItem">아이템 제거버튼</button>
+
+        <h3>Number of Items: {{ itemCount }}</h3>
+    </div>
+
+    <script>
+        const { createApp, ref, computed } = Vue;
+         //<!-- computed를 임포트하셔요 -->
+
+        const app = createApp({
+            setup() {
+                const items = ref([
+                    { id: 1, text: 'Item 1'},
+                    { id: 2, text: 'Item 2'},
+                    { id: 3, text: 'Item 3'},
+                ]);
+                // 아이템을 증가 시키는 함수
+                const addItem = () => {
+                    const newId = items.value.length + 1;
+                    items.value.push({ id: newId, text: `Item ${newId}`});
+                };
+
+                // 아이템을 제거하는 함수
+                const removeItem = () => {
+                    items.value.pop();
+                };
+
+                // 아이템 개수를 계산하는 computed
+                const itemCount = computed(() => items.value.length);
+
+                return {
+                    items,
+                    addItem,
+                    removeItem,
+                    itemCount,
+                };
+            },
+        });
+
+        app.mount('#app');
+    </script>
+</body>
+</html>

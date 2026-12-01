@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <div id="app">
+        <h2>간단한 계산기</h2>
+        <input type="number" v-model.number="num1" placeholder="첫 번째 숫자">
+        <br>
+        <input type="number" v-model.number="num2" placeholder="두 번째 숫자">
+
+        <p>합: {{ sum }}</p>
+        <p>차: {{ difference }}</p>
+    </div>
+
+    <script>
+        const { createApp, ref, computed } = Vue;
+
+        const app = createApp({
+            setup() {
+                const num1 = ref(0);
+                const num2 = ref(0);
+
+                const sum = computed(() => num1.value + num2.value);
+                const difference = computed(() => num1.value - num2.value);
+
+                return {
+                    num1,
+                    num2,
+                    sum,
+                    difference
+                };
+            }
+        });
+
+        app.mount('#app');
+    </script>
+</body>
+</html>

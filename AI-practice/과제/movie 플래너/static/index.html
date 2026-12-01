@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#190d10">
+  <meta name="description" content="동네 극장에 온 것처럼 오늘 볼 영화를 찾아보세요.">
+  <title>동네극장 — 오늘의 상영관</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="curtainEntrance" class="curtain-entrance" aria-hidden="true">
+    <div class="entrance-curtain entrance-left"></div>
+    <div class="entrance-curtain entrance-right"></div>
+    <div class="entrance-center"></div>
+  </div>
+
+  <div class="cinema-shell">
+    <header class="theater-header">
+      <a class="theater-brand" href="/" aria-label="동네극장 처음으로">
+        <span class="brand-reel" aria-hidden="true">✳</span>
+        <span>동네극장<small>NEIGHBORHOOD CINEMA</small></span>
+      </a>
+      <nav class="theater-nav" aria-label="극장 메뉴">
+        <button id="cinemaNav" class="nav-item active" type="button" aria-selected="true">상영관</button>
+        <button id="plansNav" class="nav-item" type="button" aria-selected="false">내 계획 <span id="planCount" class="nav-count">0</span></button>
+      </nav>
+      <button id="clearBtn" class="new-search" type="button"><span aria-hidden="true">↻</span> 새로 찾기</button>
+    </header>
+
+    <main id="theater" class="theater">
+      <div class="marquee">
+        <span class="marquee-lights" aria-hidden="true">· · · · · · · · · · · · · · · · ·</span>
+        <span class="marquee-title">오늘의 상영관</span>
+        <span id="todayLabel" class="marquee-date">NOW SHOWING</span>
+        <span class="marquee-lights" aria-hidden="true">· · · · · · · · · · · · · · · · ·</span>
+      </div>
+
+      <section id="movieScreen" class="movie-screen" aria-label="영화 검색 화면">
+        <div class="screen-topline"><span>동네극장 1관</span><span class="screen-status"><span class="status-dot"></span> 영업 중</span></div>
+        <div id="messages" class="screen-messages" aria-live="polite"></div>
+        <div id="status" class="screen-status-message" role="status" aria-live="polite"></div>
+        <div id="trace" class="trace hidden" aria-label="영화 검색 세부 기록">
+          <div class="trace-title">찾아본 기록</div>
+          <div id="traceList" class="trace-list"></div>
+        </div>
+        <div class="screen-question">
+          <p>어디서, 몇 시쯤 볼까?</p>
+          <div class="quick-picks" aria-label="예시 검색">
+            <button type="button" class="example" data-prompt="오늘 강남에서 7시 전에 끝나는 영화 볼까?">오늘 강남에서 · 7시 전</button>
+            <button type="button" class="example" data-prompt="내일 홍대 근처에서 영화 보고 싶어">내일 홍대 근처에서</button>
+          </div>
+          <form id="chatForm" class="composer">
+            <label class="sr-only" for="message">영화 보고 싶은 동네와 시간</label>
+            <input id="message" autocomplete="off" placeholder="예: 오늘 강남에서 저녁 먹고 영화 볼까">
+            <button type="submit" class="submit-button" aria-label="영화 찾아보기"><span>찾아보기</span><span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="screen-foot"><span>편하게 말해도 알아들을게.</span><span>상영 시간은 예매 페이지에서 확인!</span></div>
+        </div>
+        <div class="screen-bottomline"><span>SCREEN 01</span><span>찾고, 고르고, 계획하기</span></div>
+      </section>
+
+      <section id="plansScreen" class="plans-screen hidden" aria-label="내 영화 계획" aria-hidden="true">
+        <div class="plans-heading">
+          <p class="plans-kicker">MY MOVIE PLANS</p>
+          <h1>다음에 볼 영화</h1>
+          <p>찜해둔 영화와 찾아본 기록을 모아뒀어.</p>
+        </div>
+        <div class="plans-tabs" role="tablist" aria-label="내 계획 보기">
+          <button class="tab active" id="plansTab" type="button" role="tab" aria-selected="true" aria-controls="plansView" data-tab="plans">영화 메모 <span id="planCountInScreen" class="tab-count">0</span></button>
+          <button class="tab" id="logsTab" type="button" role="tab" aria-selected="false" aria-controls="logsView" data-tab="logs">찾아본 날</button>
+        </div>
+        <div id="plansView" class="tab-view" role="tabpanel" aria-labelledby="plansTab"></div>
+        <div id="logsView" class="tab-view hidden" role="tabpanel" aria-labelledby="logsTab"></div>
+        <button id="backToCinema" class="back-to-cinema" type="button"><span aria-hidden="true">←</span> 영화 고르러 가기</button>
+      </section>
+
+      <div class="stage-lights" aria-hidden="true"><span></span><span></span></div>
+      <div class="stage-caption"><span>동네극장</span><span class="caption-rule"></span><span>당신의 오늘을 상영합니다</span></div>
+      <div class="foreground-seats" aria-hidden="true">
+        <span class="seat seat-left"></span>
+        <span class="seat seat-center"></span>
+        <span class="seat seat-right"></span>
+      </div>
+    </main>
+
+    <footer class="theater-footer"><span>동네극장 영화 메모</span><span>뭐 볼지 막막한 날에 켜는 작은 스크린.</span></footer>
+  </div>
+
+  <script src="/static/config.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

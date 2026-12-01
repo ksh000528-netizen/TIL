@@ -1,0 +1,37 @@
+# -*- coding: utf-8 -*-
+
+# ============================================================
+# 2-1 / 2-2 실습 통합 requirements
+# 기준: 노트북 전체 코드 import 분석
+# ============================================================
+
+# 기본 실행 환경
+jupyterlab>=4.0,<5
+ipykernel>=6.25,<7
+
+# PyTorch
+torch
+torchvision
+
+# HuggingFace / Embedding
+transformers>=4.55.0,<6
+sentence-transformers
+
+# AI API
+openai
+google-genai
+
+# 과학 계산 / 머신러닝
+numpy>=1.26.0,<3
+scikit-learn>=1.3.0,<2
+
+# 시각화
+matplotlib>=3.7.0,<4
+seaborn
+plotly
+
+# 이미지 처리
+Pillow>=10.0.0,<12
+
+# HTTP
+requests>=2.31.0,<3

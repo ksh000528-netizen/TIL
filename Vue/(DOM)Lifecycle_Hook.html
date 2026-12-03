@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <div id="app">
+        <div>{{ count }}</div>
+        <button @click="countup">1씩 증가</button>
+        <h1> 16기 5반 화이팅 </h1>
+    </div>
+
+    <script>
+        const { createApp, ref, onBeforeMount, onMounted, onUpdated } = Vue;
+        const app = createApp({
+
+            setup() {
+                console.log("setup: 컴포넌트 준비 중! (라이프사이클 시작)");
+
+                const count = ref(0);
+                const countup = () =>{
+                    count.value+=1;
+                }
+
+                onBeforeMount(() => {
+                    console.log('마운트 전(DOM 생성 전)', document.querySelector('h1'));
+                });
+
+                onMounted(() => {
+                    console.log('마운트 되어 DOM이 렌더링 됨', document.querySelector('h1'));
+            });
+
+            onUpdated(() => {
+                console.log("updated: 화면이 다시 그려졌어요! (데이터 변경)");
+        });
+
+        return {
+            count,
+            countup
+        };
+      }
+    });
+    console.log('컴포넌트 생성 전 (라이프사이클 시작전)')
+    app.mount('#app');
+    </script>
+</body>
+</html>

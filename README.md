@@ -11,7 +11,7 @@
 | [`AI/`](./AI) | LLM · LangChain · RAG · LangGraph 학습노트 (Claude와 함께 정리한 스터디 카드 + 면접 질문) |
 
 ## 📅 공부 일지
-- [2026-12-03](./daily/2026-12-03.md) — Vue Router로 페이지 이동·중첩 라우트·네비게이션 가드 익히기
+- [2026-12-03](./daily/2026-12-03.md) — Vue Router 중첩 라우트·네비게이션 가드 (게시판 예제로 복습)
 
 ## 학습 로드맵
 - [x] Vue 3 기초 — reactivity, computed, watch, axios 연동

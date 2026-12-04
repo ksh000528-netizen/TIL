@@ -1,6 +1,7 @@
 # 매일 23시에 확인할 공부 폴더 목록  (형식: 원본경로 | TIL 안의 폴더 이름)
 # 새 공부 폴더가 생기면 한 줄 추가하고, 그만 올리고 싶으면 앞에 # 을 붙이세요.
-~/Desktop/Vue      | Vue
+~/Desktop/Vue_Practice | Vue
 ~/Desktop/Django   | Django
 ~/Desktop/practice | Python
 ~/Desktop/AI 관련  | AI-practice
+~/Desktop/SSAFY_Project/GwanTong_11/pjt/pjt_11/11-pjt | SSAFY-pjt/pjt_11

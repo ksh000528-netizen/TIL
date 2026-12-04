@@ -11,6 +11,7 @@
 | [`AI/`](./AI) | LLM · LangChain · RAG · LangGraph 학습노트 (Claude와 함께 정리한 스터디 카드 + 면접 질문) |
 
 ## 📅 공부 일지
+- [2026-12-04](./daily/2026-12-04.md) — 도서 1만 권 전처리 + Chart.js·ECharts 대시보드 + AI 분석 Vue SPA (관통 11회차)
 - [2026-12-03](./daily/2026-12-03.md) — Vue Router 중첩 라우트·네비게이션 가드 (게시판 예제로 복습)
 
 ## 학습 로드맵

@@ -5,3 +5,4 @@
 ~/Desktop/practice | Python
 ~/Desktop/AI 관련  | AI-practice
 ~/Desktop/SSAFY_Project/GwanTong_11/pjt/pjt_11/11-pjt | SSAFY-pjt/pjt_11
+~/Desktop/AICE_Practice | AICE

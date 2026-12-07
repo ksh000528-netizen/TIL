@@ -1,8 +1,4 @@
 #!/bin/zsh
-# 매일 23:00 launchd가 실행하는 TIL 자동 커밋 스크립트
-#  1) folders.txt 의 공부 폴더들에 바뀐 코드가 있으면 → 그걸 커밋
-#  2) 없으면 → Claude가 AI(LLM/LangChain/RAG/LangGraph) 학습노트를 작성해서 커밋
-# 안전장치: 코드 파일만 복사(sync-filter.txt), 1MB 초과 제외, API 키 패턴 검사(secret-patterns.txt)
 set -u
 export USER="${USER:-$(id -un)}" LOGNAME="${LOGNAME:-$(id -un)}"
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
@@ -19,7 +15,6 @@ echo "\n===== $(date '+%F %T') =====" >> "$LOG"
 
 notify() { osascript -e "display notification \"$1\" with title \"🌱 TIL 잔디\"" 2>/dev/null; }
 
-# GitHub Actions가 맥 대신 올린 커밋이 있을 수 있으니 먼저 받아온다
 git pull -q --rebase --autostash origin main >> "$LOG" 2>&1 || echo "pull 실패(오프라인?)" >> "$LOG"
 
 # 이미 오늘 커밋했으면 종료 (Mac이 잠자다 깨서 중복 실행되는 경우 대비)
@@ -52,7 +47,6 @@ git diff --cached --name-only --diff-filter=AM -z | while IFS= read -r -d '' f; 
 done
 (( BLOCKED )) && notify "🔒 API 키가 든 파일을 제외했어요 — logs/daily.log 확인"
 
-# "오늘" 스킬: 여기서 멈추고 스테이징 결과만 보여줌 (커밋 메시지는 Claude가 작성)
 if [[ "$FORCE" == "--sync-only" ]]; then
   (( BLOCKED )) && grep '🔒' "$LOG" | tail -5
   git -c core.quotePath=false diff --cached --stat
@@ -66,7 +60,6 @@ if ! git diff --cached --quiet; then
   git commit -q -m "$AREAS: $TODAY 학습 기록 ($FILES 등 ${COUNT}개 파일)" >> "$LOG" 2>&1
   MSG="$AREAS 공부 내용을 커밋했어요"
 else
-  # 2) AI 학습노트: 미리 만든 대기열(.queue)에서 꺼내고, 비었으면 Claude로 새로 생성
   OUT="$REPO/AI/$TODAY.md"
   mkdir -p "$REPO/AI"
   NEXT=$(ls "$REPO/.queue"/*.md 2>/dev/null | sort | head -1)
@@ -75,7 +68,7 @@ else
     sed "s/{{DATE}}/$TODAY/" "$NEXT" > "$OUT"
     git rm -q "$NEXT"
     LEFT=$(ls "$REPO/.queue"/*.md 2>/dev/null | wc -l | tr -d ' ')
-    (( LEFT < 7 )) && notify "📚 노트 대기열이 ${LEFT}개 남았어요 — scripts/make-queue.sh 실행 추천"
+    (( LEFT < 7 )) && notify "📚 ${LEFT}개 남음"
   else
   N=$(ls "$REPO/AI"/*.md 2>/dev/null | wc -l | tr -d ' ')
   TOTAL=$(grep -c . "$S/topics.txt")

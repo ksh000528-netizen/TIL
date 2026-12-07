@@ -1,7 +1,4 @@
 #!/bin/zsh
-# topics.txt 의 주제로 AI 학습노트를 미리 만들어 .queue/ 에 쌓아둔다.
-# (맥이 꺼진 날 GitHub Actions가 여기서 하나씩 꺼내 커밋함)
-# 사용: zsh scripts/make-queue.sh   → 이미 만든 번호는 건너뜀, 6개씩 병렬 생성
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 REPO="$HOME/Desktop/TIL"; Q="$REPO/.queue"; mkdir -p "$Q"
 
@@ -29,4 +26,4 @@ grep . "$REPO/scripts/topics.txt" | while IFS= read -r t; do
   (( i % 6 == 0 )) && wait
 done
 wait
-echo "대기열: $(ls "$Q"/*.md 2>/dev/null | wc -l | tr -d ' ')개"
+echo "$(ls "$Q"/*.md 2>/dev/null | wc -l | tr -d ' ')개"

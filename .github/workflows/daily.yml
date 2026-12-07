@@ -1,0 +1,35 @@
+name: daily
+
+on:
+  schedule:
+    - cron: '15 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: update
+        run: |
+          TODAY=$(date +%Y-%m-%d)
+          LAST=$(git log -1 --format=%cd --date=format-local:%Y-%m-%d)
+          if [ "$LAST" = "$TODAY" ]; then echo "skip"; exit 0; fi
+
+          NEXT=$(ls .queue/*.md 2>/dev/null | sort | head -1)
+          if [ -z "$NEXT" ]; then echo "empty"; exit 0; fi
+
+          TOPIC=$(head -1 "$NEXT" | sed 's/^# {{DATE}} | //')
+          mkdir -p AI
+          sed "s/{{DATE}}/$TODAY/" "$NEXT" > "AI/$TODAY.md"
+          git rm -q "$NEXT"
+          git add AI
+          git -c user.name="김승현" -c user.email="ksh000528@gmail.com" commit -q -m "AI: $TOPIC"
+          git push
+          echo "done"

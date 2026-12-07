@@ -8,7 +8,7 @@
 | [`Django/`](./Django) | Django · DRF 실습 (모델, 시리얼라이저, REST API) |
 | [`Python/`](./Python) | Python · NumPy · Pandas · 머신러닝 실습 |
 | [`AI-practice/`](./AI-practice) | AI 과제 · 프롬프트 · Claude 에이전트 실습 |
-| [`AI/`](./AI) | LLM · LangChain · RAG · LangGraph 학습노트 (Claude와 함께 정리한 스터디 카드 + 면접 질문) |
+| [`AI/`](./AI) | LLM · LangChain · RAG · LangGraph 학습노트 + 면접 질문 |
 
 ## 📅 공부 일지
 - [2026-12-07](./daily/2026-12-07.md) — Pinia 스토어로 컴포넌트 간 상태 공유 + pandas 필터링·결측치 처리

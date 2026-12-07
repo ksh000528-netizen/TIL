@@ -11,6 +11,7 @@
 | [`AI/`](./AI) | LLM · LangChain · RAG · LangGraph 학습노트 (Claude와 함께 정리한 스터디 카드 + 면접 질문) |
 
 ## 📅 공부 일지
+- [2026-12-07](./daily/2026-12-07.md) — Pinia 스토어로 컴포넌트 간 상태 공유 + pandas 필터링·결측치 처리
 - [2026-12-06](./daily/2026-12-06.md) — AICE 대비 파이썬 기초 → NumPy 배열 연산 → pandas Series·DataFrame 인덱싱
 - [2026-12-04](./daily/2026-12-04.md) — 도서 1만 권 전처리 + Chart.js·ECharts 대시보드 + AI 분석 Vue SPA (관통 11회차)
 - [2026-12-03](./daily/2026-12-03.md) — Vue Router 중첩 라우트·네비게이션 가드 (게시판 예제로 복습)

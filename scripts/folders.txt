@@ -1,5 +1,5 @@
-# 매일 23시에 확인할 공부 폴더 목록  (형식: 원본경로 | TIL 안의 폴더 이름)
-# 새 공부 폴더가 생기면 한 줄 추가하고, 그만 올리고 싶으면 앞에 # 을 붙이세요.
+# Study folders checked every day at 23:00  (format: source path | folder name inside TIL)
+# Add a line for a new study folder; put # in front of a line to stop uploading it.
 ~/Desktop/Vue_Practice | Vue
 ~/Desktop/Django   | Django
 ~/Desktop/practice | Python

@@ -1,4 +1,4 @@
-# ---- 절대 올리지 않는 것: 가상환경/캐시/빌드 ----
+# ---- Never upload: virtualenvs / caches / builds ----
 - .git/
 - node_modules/
 - venv/
@@ -12,7 +12,7 @@
 - dist/
 - build/
 - *.zip/
-# ---- 비밀정보 / DB ----
+# ---- Secrets / databases ----
 - .env*
 - *.pem
 - *.key
@@ -20,20 +20,21 @@
 - *credential*
 - *.sqlite3
 - *.db
-# ---- 시험/평가 자료 (SSAFY 자료 공개 방지) ----
+# ---- Exam / assessment material (keep SSAFY material private; patterns match Korean file names) ----
 - *월말평가*
 - *월말평가*
 - *시험*
 - *시험*
 - *평가*
 - *평가*
-# ---- 강사님 자료 / 참고 답안 (내가 만든 게 아닌 것) ----
+# ---- Instructor material / reference answers (not my own work) ----
 - Teaching_file/
+- vuejs/
 - *참고*
 - *참고*
 - *강사*
 - *강사*
-# ---- 코드 파일만 허용 ----
+# ---- Allow code files only ----
 + */
 + *.py
 + *.ipynb

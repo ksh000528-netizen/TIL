@@ -55,7 +55,7 @@ if ! git diff --cached --quiet; then
   AREAS=$(git diff --cached --name-only | cut -d/ -f1 | sort -u | paste -sd ',' - | sed 's/,/, /g')
   FILES=$(git diff --cached --name-only | awk -F/ '{print $NF}' | head -4 | paste -sd ',' - | sed 's/,/, /g')
   COUNT=$(git diff --cached --name-only | wc -l | tr -d ' ')
-  git commit -q -m "$AREAS: study log for $TODAY ($FILES, ${COUNT} files)" >> "$LOG" 2>&1
+  git commit -q -m "$AREAS: $TODAY 학습 기록 ($FILES 등 ${COUNT}개 파일)" >> "$LOG" 2>&1
   MSG="Committed $AREAS study changes"
 elif [[ -z "$FORCE" ]] && (( COMMITTED_TODAY )); then
   echo "No new changes and already committed today, skipping" >> "$LOG"; exit 0
@@ -76,13 +76,13 @@ else
 
   claude -p "You are a study partner for a student preparing for AI engineer jobs.
 Topic: \"$TOPIC\"
-Write a TIL study note on this topic in English, in Markdown, with this structure:
+Write a TIL study note on this topic in Korean, in Markdown, using exactly these headings:
 # $TODAY | $TOPIC
-## Key Concepts (3-5 bullets, plain explanations)
-## Code Example (Python, current LangChain/LangGraph API, under 30 lines, with comments)
-## Applying It in Real Projects
-## 3 Likely Interview Questions (answers folded in <details>)
-## One-Line Summary
+## 핵심 개념 (3~5개 bullet, 쉬운 설명)
+## 코드 예제 (Python, 최신 LangChain/LangGraph API 기준, 30줄 이내, 주석 포함)
+## 실무/프로젝트 적용 포인트
+## 면접 예상 질문 3개 (답은 <details>로 접기)
+## 오늘의 한 줄 정리
 Output only the Markdown body, no extra explanation." < /dev/null > "$OUT" 2>> "$LOG"
   fi
 

@@ -1,25 +1,25 @@
 # 🌱 TIL (Today I Learned)
 
-A daily record of what I study.
+매일 공부한 내용을 기록하는 저장소입니다.
 
-| Folder | Contents |
+| 폴더 | 내용 |
 |------|------|
-| [`Vue/`](./Vue) | Vue 3 practice (Composition API, computed, watch, API integration) |
-| [`Django/`](./Django) | Django · DRF practice (models, serializers, REST APIs) |
-| [`Python/`](./Python) | Python · NumPy · Pandas · machine learning practice |
-| [`AI-practice/`](./AI-practice) | AI assignments · prompting · Claude agent practice |
-| [`AI/`](./AI) | LLM · LangChain · RAG · LangGraph study notes + interview questions |
+| [`Vue/`](./Vue) | Vue 3 실습 코드 (Composition API, computed, watch, API 연동 등) |
+| [`Django/`](./Django) | Django · DRF 실습 (모델, 시리얼라이저, REST API) |
+| [`Python/`](./Python) | Python · NumPy · Pandas · 머신러닝 실습 |
+| [`AI-practice/`](./AI-practice) | AI 과제 · 프롬프트 · Claude 에이전트 실습 |
+| [`AI/`](./AI) | LLM · LangChain · RAG · LangGraph 학습노트 + 면접 질문 |
 
-## 📅 Study Log
-- [2026-12-08](./daily/2026-12-08.md) — Connecting a Vue SPA to a DRF REST API (list, detail, create)
-- [2026-12-07](./daily/2026-12-07.md) — Sharing state across components with a Pinia store + pandas filtering and missing values
-- [2026-12-06](./daily/2026-12-06.md) — Python basics for AICE → NumPy array operations → pandas Series and DataFrame indexing
-- [2026-12-04](./daily/2026-12-04.md) — Preprocessing 10k books + Chart.js and ECharts dashboard + AI analysis Vue SPA (SSAFY project 11)
-- [2026-12-03](./daily/2026-12-03.md) — Vue Router nested routes and navigation guards (reviewed with a board example)
+## 📅 공부 일지
+- [2026-12-08](./daily/2026-12-08.md) — Vue SPA와 DRF REST API 연결하기 (목록·상세·작성)
+- [2026-12-07](./daily/2026-12-07.md) — Pinia 스토어로 컴포넌트 간 상태 공유 + pandas 필터링·결측치 처리
+- [2026-12-06](./daily/2026-12-06.md) — AICE 대비 파이썬 기초 → NumPy 배열 연산 → pandas Series·DataFrame 인덱싱
+- [2026-12-04](./daily/2026-12-04.md) — 도서 1만 권 전처리 + Chart.js·ECharts 대시보드 + AI 분석 Vue SPA (관통 11회차)
+- [2026-12-03](./daily/2026-12-03.md) — Vue Router 중첩 라우트·네비게이션 가드 (게시판 예제로 복습)
 
-## Roadmap
-- [x] Vue 3 basics: reactivity, computed, watch, axios
-- [ ] LLM basics & prompt engineering
+## 학습 로드맵
+- [x] Vue 3 기초 — reactivity, computed, watch, axios 연동
+- [ ] LLM 기초 & 프롬프트 엔지니어링
 - [ ] LangChain (LCEL, Runnable, Agent)
-- [ ] RAG pipeline (Splitter, Embedding, Retriever, Re-ranking)
-- [ ] LangGraph (StateGraph, tool agents, multi-agent)
+- [ ] RAG 파이프라인 (Splitter, Embedding, Retriever, Re-ranking)
+- [ ] LangGraph (StateGraph, Tool 에이전트, Multi-agent)

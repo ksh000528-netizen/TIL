@@ -11,7 +11,7 @@
 | [`AI/`](./AI) | LLM · LangChain · RAG · LangGraph 학습노트 + 면접 질문 |
 
 ## 📅 공부 일지
-- [2026-12-09](./daily/2026-12-09.md) — DRF 토큰 인증(dj-rest-auth) 붙이고 게시글에 작성자 연결
+- [2026-12-09](./daily/2026-12-09.md) — DRF 토큰 인증 + Vue 로그인·회원가입·네비게이션 가드
 - [2026-12-08](./daily/2026-12-08.md) — Vue SPA와 DRF REST API 연결하기 (목록·상세·작성)
 - [2026-12-07](./daily/2026-12-07.md) — Pinia 스토어로 컴포넌트 간 상태 공유 + pandas 필터링·결측치 처리
 - [2026-12-06](./daily/2026-12-06.md) — AICE 대비 파이썬 기초 → NumPy 배열 연산 → pandas Series·DataFrame 인덱싱

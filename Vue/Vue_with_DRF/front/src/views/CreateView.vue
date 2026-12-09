@@ -3,9 +3,12 @@ import axios from 'axios'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useArticleStore } from '@/stores/articles'
+import { useAccountStore } from '@/stores/accounts'
 
 const store = useArticleStore()
-const router = useRouter()
+const accountStore = useAccountStore()
+const router = useRouter
+
 const title = ref(null)
 const content = ref(null)
 
@@ -16,6 +19,9 @@ const createArticle = function () {
         data: {
             title: title.value,
             content: content.value
+        },
+        headers: {
+            Authorization: `Token ${accountStore.token}`
         }
     })
         .then(() => {

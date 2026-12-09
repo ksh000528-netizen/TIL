@@ -149,3 +149,7 @@ REST_FRAMEWORK = {
 }
 
 SITE_ID = 1
+
+REST_AUTH = {
+    'REGISTER_SERIALIZER' : 'accounts.serializers.CustomRegisterSerializer',
+}

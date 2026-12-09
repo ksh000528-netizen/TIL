@@ -2,7 +2,11 @@ name: daily
 
 on:
   schedule:
-    - cron: '15 14 * * *'
+    # GitHub cron runs late, often by several hours (23:15 runs used to land at 7-10 am the next day).
+    # So try several times during the day (KST 11:07, 14:07, 17:07, 20:07, 22:37).
+    # A run skips if a commit already exists that day, so only the first one actually commits.
+    - cron: '7 2,5,8,11 * * *'
+    - cron: '37 13 * * *'
   workflow_dispatch:
 
 permissions:

@@ -9,6 +9,7 @@
 | [`Python/`](./Python) | Python · NumPy · Pandas · 머신러닝 실습 |
 | [`AI-practice/`](./AI-practice) | AI 과제 · 프롬프트 · Claude 에이전트 실습 |
 | [`AI/`](./AI) | LLM · LangChain · RAG · LangGraph 학습노트 + 면접 질문 |
+| [`SSAFY-pjt/pjt_12/`](./SSAFY-pjt/pjt_12) | 관통 PJT 12 「AI가 짜주는 일본여행」 개발일지 · 설계 · 문제해결 · 이야기 소재 |
 
 ## 📅 공부 일지
 - [2026-12-10](./daily/2026-12-10.md) — AICE Associate 실전모의고사 1~6회: 결측치·IQR·인코딩·스케일링 누수 방지

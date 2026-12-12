@@ -55,8 +55,19 @@ if ! git diff --cached --quiet; then
   AREAS=$(git diff --cached --name-only | cut -d/ -f1 | sort -u | paste -sd ',' - | sed 's/,/, /g')
   FILES=$(git diff --cached --name-only | awk -F/ '{print $NF}' | head -4 | paste -sd ',' - | sed 's/,/, /g')
   COUNT=$(git diff --cached --name-only | wc -l | tr -d ' ')
-  git commit -q -m "$AREAS: $TODAY 학습 기록 ($FILES 등 ${COUNT}개 파일)" >> "$LOG" 2>&1
-  MSG="Committed $AREAS study changes"
+  # Write today's journal (daily/YYYY-MM-DD.md + README study log) from the staged code;
+  # if that fails, still commit the code with the plain message.
+  JMSG=$(mktemp)
+  if python3 "$S/write-journal.py" "$TODAY" "$AREAS" > "$JMSG" 2>> "$LOG" && [[ -s "$JMSG" ]]; then
+    git add daily README.md
+    git commit -q -F "$JMSG" >> "$LOG" 2>&1
+    MSG="Committed $AREAS study + journal: $(head -1 "$JMSG")"
+  else
+    echo "Journal generation failed; committing without journal" >> "$LOG"
+    git commit -q -m "$AREAS: $TODAY 학습 기록 ($FILES 등 ${COUNT}개 파일)" >> "$LOG" 2>&1
+    MSG="Committed $AREAS study changes (no journal)"
+  fi
+  rm -f "$JMSG"
 elif [[ -z "$FORCE" ]] && (( COMMITTED_TODAY )); then
   echo "No new changes and already committed today, skipping" >> "$LOG"; exit 0
 else

@@ -35,10 +35,15 @@ done < "$S/folders.txt"
 
 (( ${#DESTS} )) && git add -- "${DESTS[@]}" 2>> "$LOG"
 
-# Secret scan: unstage matching files and exclude them from now on
+# Secret scan: unstage matching files and exclude them from now on.
+# An all-lowercase "sk-..." match is not a key: scikit-learn's HTML model output in notebooks
+# has CSS classes like sk-toggleable__label, while real keys are random and contain capitals.
+has_secret() {
+  grep -EIohf "$S/secret-patterns.txt" "$1" 2>/dev/null | grep -Ev '^sk-[a-z0-9_-]+$' | grep -q .
+}
 BLOCKED=0
 git diff --cached --name-only --diff-filter=AM -z | while IFS= read -r -d '' f; do
-  if grep -EIqf "$S/secret-patterns.txt" "$f" 2>/dev/null; then
+  if has_secret "$f"; then
     git reset -q -- "$f"; echo "/$f" >> .git/info/exclude
     echo "🔒 Possible secret, excluded: $f" >> "$LOG"; BLOCKED=1
   fi

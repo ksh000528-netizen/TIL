@@ -1,5 +1,8 @@
 #!/bin/zsh
 set -u
+# Keep the Mac awake while this script runs (ends when the script exits).
+# Runs inside zsh so the job keeps zsh's Desktop folder access.
+caffeinate -i -w $$ &>/dev/null &
 export USER="${USER:-$(id -un)}" LOGNAME="${LOGNAME:-$(id -un)}"
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 

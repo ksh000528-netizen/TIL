@@ -7,7 +7,7 @@
 2. Asks `claude -p` (no tools) to write the journal in the same format as the
    /오늘 skill.
 3. Writes daily/<date>.md (or appends an "추가 학습" section if it exists) and
-   adds a line to the "📅 공부 일지" section of README.md.
+   adds a line to the study-log list under the folder table in README.md.
 4. Prints the commit message to stdout.
 
 With --dry-run nothing is written; the journal and commit message are printed.
@@ -104,25 +104,54 @@ def parse(out):
 
 
 def update_readme(date, summary):
+    """Add today's line to the study-log list right under the folder table.
+
+    The list has no heading of its own: it is the run of "- [YYYY-MM-DD](./daily/...)"
+    lines below the table. A "## 📅 공부 일지" section left by an older version is
+    merged into that list and removed.
+    """
     path = os.path.join(REPO, "README.md")
     with open(path, encoding="utf-8") as f:
         lines = f.read().split("\n")
-    entry = f"- [{date}](./daily/{date}.md) — {summary}"
-    if "## 📅 공부 일지" not in lines:
-        at = lines.index("## 학습 로드맵") if "## 학습 로드맵" in lines else len(lines)
-        lines[at:at] = ["## 📅 공부 일지", ""]
-    head = lines.index("## 📅 공부 일지") + 1
-    end = head
-    while end < len(lines) and not lines[end].startswith("##"):
-        end += 1
-    entries = [l for l in lines[head:end] if l.startswith("- [")]
-    if any(l.startswith(f"- [{date}]") for l in entries):
-        return  # today's line is already there (journal was appended)
-    entries = [entry] + entries
-    entries.sort(key=lambda l: l[3:13], reverse=True)
-    lines[head:end] = entries[:README_KEEP] + [""]
+    is_entry = lambda l: re.match(r"- \[\d{4}-\d{2}-\d{2}\]\(\./daily/", l) is not None
+
+    # Fold an old "## 📅 공부 일지" section into the main list.
+    extra = []
+    if "## 📅 공부 일지" in lines:
+        h = lines.index("## 📅 공부 일지")
+        e = h + 1
+        while e < len(lines) and not lines[e].startswith("##"):
+            e += 1
+        extra = [l for l in lines[h + 1:e] if is_entry(l)]
+        del lines[h:e]
+
+    idx = [i for i, l in enumerate(lines) if is_entry(l)]
+    if idx:
+        head, end = idx[0], idx[0]
+        while end < len(lines) and is_entry(lines[end]):
+            end += 1
+    else:
+        # No list yet: put it after the folder table (first blank line after a "|" row).
+        t = next((i for i, l in enumerate(lines) if l.startswith("|")), None)
+        head = end = len(lines)
+        if t is not None:
+            head = t
+            while head < len(lines) and lines[head].startswith("|"):
+                head += 1
+            lines[head:head] = ["", ""]
+            head = end = head + 1
+
+    entries = extra + lines[head:end]
+    if not any(l.startswith(f"- [{date}]") for l in entries):
+        entries.insert(0, f"- [{date}](./daily/{date}.md) — {summary}")
+    seen, uniq = set(), []
+    for l in sorted(entries, key=lambda l: l[3:13], reverse=True):
+        if l[3:13] not in seen:
+            seen.add(l[3:13]); uniq.append(l)
+    lines[head:end] = uniq[:README_KEEP]
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines))
     with open(path, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
+        f.write(text)
 
 
 def main():

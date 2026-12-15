@@ -22,6 +22,9 @@
 - [2026-12-06](./daily/2026-12-06.md) — AICE 대비 파이썬 기초 → NumPy 배열 연산 → pandas Series·DataFrame 인덱싱
 - [2026-12-04](./daily/2026-12-04.md) — 도서 1만 권 전처리 + Chart.js·ECharts 대시보드 + AI 분석 Vue SPA (관통 11회차)
 
+## 📅 공부 일지
+- [2026-12-15](./daily/2026-12-15.md) — drop은 인덱스를 받고, input_dim과 input_shape는 같은 뜻임을 확인
+
 ## 학습 로드맵
 - [x] Vue 3 기초 — reactivity, computed, watch, axios 연동
 - [ ] LLM 기초 & 프롬프트 엔지니어링

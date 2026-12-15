@@ -33,6 +33,8 @@ while IFS='|' read -r src dst; do
   [[ -d "$src" ]] || { echo "Folder not found: $src" >> "$LOG"; continue; }
   rsync -am --delete --delete-excluded --max-size=1m --filter="merge $S/sync-filter.txt" \
     "$src/" "$REPO/$dst/" >> "$LOG" 2>&1
+  # Notebooks over 1 MB (graph outputs) are copied without their images.
+  python3 "$S/slim-notebooks.py" "$src" "$REPO/$dst" >> "$LOG" 2>&1
   DESTS+=("$dst")
 done < "$S/folders.txt"
 

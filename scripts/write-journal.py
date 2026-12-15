@@ -35,7 +35,7 @@ Rules:
   [`short name`](<../AICE/folder/file.ipynb>)
 - Output exactly the three parts below and nothing else (no code fence around the whole output).
 
-SUMMARY: <one line, about 40 Korean characters: the core of what was learned today>
+SUMMARY: <one line, about 40-55 Korean characters, in this shape: "<what was solved: which problem set / exam / project, with numbers or ranges> + <what was studied>". Example: "그래프 100제(M25~M100) 완주 + 공식 샘플문항 분류·회귀 풀이와 drop·입력층 정리". Lead with what was solved, never only with a single concept that was confirmed.>
 COMMIT:
 - <concept 1: what was practiced and what was learned, one line>
 - <concept 2>

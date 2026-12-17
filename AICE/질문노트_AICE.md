@@ -148,3 +148,73 @@ AICE Associate 시험(2026-12-19)을 준비하면서 한 질문과 막혔던 점
 - **고민**: 변환 결과가 맞게 나온 건지, 중앙값을 어떻게 구하는지 몰랐다.
 - **해결**: 변환은 맞게 됐다. scaler의 `fit_transform`은 DataFrame이 아니라 **numpy 배열**을 돌려주므로 `X_train_scaled['distance_km']`처럼 열 이름으로는 꺼낼 수 없고, `X_train_scaled[:, 0]`처럼 위치로 꺼낸다. `np.median(X_train_scaled[:, 0])`을 계산하면 **0.0**이다. RobustScaler는 (값 − 중앙값) / IQR 로 변환하므로 훈련 데이터의 중앙값은 정의상 항상 0이 된다.
 - **배운 점**: 스케일러의 반환 형태(numpy 배열)를 알고 위치 인덱싱으로 다뤘다. 계산 결과를 공식(중앙값을 빼는 변환)으로 미리 예상하고 검증하는 습관을 들였다.
+
+## Q20. '측정불가' 같은 글자를 결측치(NaN)로 바꾸려면?
+- **날짜**: 2026-12-16
+- **상황**: 숫자 컬럼에 '측정불가'라는 글자가 섞여 있어 결측치로 바꾼 뒤 처리해야 했다.
+- **고민**: 글자를 null로 바꾸는 방법과, 바꾼 다음 숫자형으로 만드는 순서를 몰랐다.
+- **해결**: `df['col'] = df['col'].replace('측정불가', np.nan)`로 바꾸고 결과를 다시 대입한 뒤 `astype(float)`로 숫자형으로 만든다. 표 전체라면 `df = df.replace('측정불가', np.nan)`을 쓴다. 다른 방법으로 `pd.to_numeric(df['col'], errors='coerce')`(숫자가 아닌 값을 모두 NaN으로 바꾸고 숫자형까지 한 번에 처리), `pd.read_csv(..., na_values=['측정불가'])`(불러올 때 처리)도 있다. 처리 후 `isnull().sum()`과 `dtype`으로 확인한다.
+- **배운 점**: "글자 → NaN → 숫자형 → 채우기" 순서로 결측치 처리 흐름을 정리했다. 상황에 맞게 replace / to_numeric / na_values 중 하나를 골라 쓰는 기준을 세웠다.
+
+## Q21. argmax로 찾은 '번호'를 이름으로 바꾸려면? (feature_importances_, le.inverse_transform)
+- **날짜**: 2026-12-17
+- **상황**: 실전대비 3세트(다중분류)에서 (11-4) 중요도가 가장 큰 피처 이름과 (14) 예측 클래스 이름을 구해야 했는데, `np.argmax`로 번호(0)까지만 구하고 이름으로 바꾸지 못했다. `le.inverse_transform(pred_max)`도 막혀서 주석 처리했다.
+- **고민**: argmax가 돌려주는 번호와 실제 이름을 어떻게 연결하는지 몰랐다.
+- **해결**: argmax는 **위치(번호)**만 돌려준다. 피처 이름은 그 위치로 `X.columns[np.argmax(rf.feature_importances_)]` → 'temp'. 클래스 이름은 `idx = np.argmax(pred, axis=1)`처럼 **배열**로 구한 뒤 `le.inverse_transform(idx)` → ['bad']. inverse_transform은 숫자 하나가 아니라 배열(리스트)을 받아야 해서 스칼라를 넣으면 에러가 난다(`le.inverse_transform([pred_max])`도 가능).
+- **배운 점**: "번호 → 이름" 변환에는 번호를 만든 쪽의 목록(X.columns, le.classes_)이 필요하다는 원리를 정리했다. 함수가 받는 입력 형태(스칼라 vs 배열)를 확인하는 습관을 들였다.
+
+## Q22. 시험 이틀 전, 틀린 부분을 모아 어떻게 공부해야 확실히 붙을까?
+- **날짜**: 2026-12-17
+- **상황**: 토요일(12/19) AICE Associate 시험을 앞두고 실전대비 2·3세트를 고쳐 98·100점을 받았다. 다만 첫 채점은 82·83점으로 합격선(80점)에 가까웠다.
+- **고민**: 남은 이틀 동안 무엇을 어떻게 공부해야 실수로 떨어지지 않을지 몰랐다.
+- **해결**: 지금까지 틀린 것을 유형별로 묶었다. ① 행 삭제·필터(drop은 인덱스, IQR은 lower/upper), ② 반환 형태(numpy 배열 인덱싱, argmax → 이름 변환, inverse_transform은 배열), ③ 날짜(.dt.dayofweek, Timedelta → .dt.days), ④ 딥러닝 설정(손실함수 3종, monitor는 val_), ⑤ 답안 형식(번호/값으로 쓰기, 행 vs 열, 코드 수정 후 답안 셀 다시 맞추기). 이 유형을 데이터만 바꿔 다시 푸는 오답 드릴을 만들고, 남은 FINAL TEST 모의고사를 90분 시간을 재며 푼 뒤 마지막 10분 답안 대조 루틴을 연습하는 계획을 세웠다.
+- **배운 점**: 점수를 올리는 데는 새 개념보다 반복되는 실수 유형을 줄이는 것이 효과적이라고 판단했다. 오답을 유형별로 분류해 맞춤 드릴과 시험 당일 체크리스트로 바꾸는 방식으로 대비했다.
+
+## Q23. object 자료형 컬럼 이름만 골라 변수에 저장하려면?
+- **날짜**: 2026-12-17
+- **상황**: "ts 데이터프레임에서 object 자료형 컬럼명을 찾아 obj_cols 변수에 저장하고 확인하세요" 문제를 풀어야 했다.
+- **고민**: 자료형을 기준으로 컬럼 이름만 뽑는 방법을 몰랐다.
+- **해결**: `obj_cols = ts.select_dtypes(include='object').columns`로 object 컬럼만 고른 뒤 `.columns`로 이름만 꺼낸다. 리스트가 필요하면 `.tolist()`를 붙인다. 다른 방법으로 `ts.columns[ts.dtypes == 'object']`도 있다. 뽑은 목록은 `pd.get_dummies(ts, columns=obj_cols)`처럼 인코딩할 컬럼으로 바로 넘길 수 있다.
+- **배운 점**: 컬럼을 하나씩 적지 않고 자료형으로 자동 선택하면, 컬럼이 많아도 빠뜨리지 않고 인코딩·전처리할 수 있다는 점을 정리했다.
+
+## Q24. loc로 행·열을 고르다 "'builtin_function_or_method' object is not subscriptable" 에러가 났어요
+- **날짜**: 2026-12-17
+- **상황**: ts에서 index 0~2 행의 total_bill, tip, day 컬럼만 고르려고 `ts.loc(['total_bill', 'tip', 'day'].index[:2])`라고 썼더니 TypeError가 났다.
+- **고민**: loc 문법에서 무엇이 틀렸는지 몰랐다.
+- **해결**: 두 가지가 틀렸다. ① loc는 함수처럼 `( )`로 부르지 않고 `[행, 열]` 대괄호로 쓴다. ② `['total_bill', ...].index`는 파이썬 리스트의 `index` **메서드**라서, 거기에 `[:2]`를 붙이니 "함수는 슬라이싱할 수 없다"는 에러가 났다. 정답은 `loc_result = ts.loc[0:2, ['total_bill', 'tip', 'day']]`이다. loc는 **이름(라벨)** 기준이라 끝 번호 2를 **포함**해 3행이 나온다. iloc는 위치 기준이라 `ts.iloc[0:3, ...]`처럼 끝 번호를 포함하지 않는다.
+- **배운 점**: 에러 메시지의 "not subscriptable"은 대괄호를 쓸 수 없는 대상에 대괄호를 썼다는 뜻이라는 것을 읽어 내 원인을 찾았다. loc(라벨, 끝 포함)와 iloc(위치, 끝 미포함)의 차이를 정리했다.
+
+## Q25. sales['store'] = sales['store'].dropna(axis=0) 를 해도 결측 행이 안 지워지는 이유 (Q15 다시 보기)
+- **날짜**: 2026-12-17
+- **상황**: 오답 드릴 A 유형을 풀다가 `sales['store'] = sales['store'].dropna(axis=0)`가 왜 안 되는지 다시 헷갈렸다.
+- **고민**: `axis=0`(행)까지 지정했는데 왜 행이 그대로인지 이해가 안 됐다.
+- **해결**: 직접 실행해 두 단계로 나눠 봤다. ① `sales['store'].dropna()`는 store **열 하나(Series)**에서만 빈 칸을 뺀 **새 Series**(인덱스 0, 2)를 만든다. `sales` 표는 그대로다. ② 그 Series를 `sales['store']`에 다시 넣으면 pandas가 **인덱스 번호를 맞춰** 넣는다. 짝이 없는 인덱스 1, 3에는 NaN이 다시 채워져서 결국 아무것도 바뀌지 않는다. `axis=0`은 Series에서는 원래 기본값이라 아무 차이가 없다. 행을 지우려면 표 전체에 `sales = sales.dropna(subset=['store'])`를 써야 한다.
+- **배운 점**: "열에 넣으면 열 값만 바뀌고, 행 수는 표(df)를 다시 받아야 바뀐다"는 원리를 인덱스 정렬(alignment) 동작으로 확인했다. 헷갈리는 코드는 단계별로 나눠 실행해 보는 방식으로 이해했다.
+
+## Q26. pd.to_numeric(errors=True) 에서 "missing 1 required positional argument: 'arg'" 에러
+- **날짜**: 2026-12-17
+- **상황**: 오답 드릴 B3에서 숫자로 못 바꾸는 값을 NaN으로 만들려고 `pd.to_numeric(errors=True)`라고 썼더니 TypeError가 났다.
+- **고민**: 에러 메시지의 'arg'가 무엇인지 몰랐다.
+- **해결**: 두 가지가 틀렸다. ① `to_numeric`에는 **바꿀 데이터(arg)**를 첫 번째로 넣어야 한다. "missing required positional argument"는 꼭 필요한 입력을 빠뜨렸다는 뜻이다. ② `errors`에는 True/False가 아니라 `'raise'`(기본, 에러), `'coerce'`(NaN으로) 중 하나를 문자열로 넣는다. 정답: `pd.to_numeric(df['col'], errors='coerce')`. `help(pd.to_numeric)`으로 매개변수와 허용값을 확인할 수 있다.
+- **배운 점**: "missing required argument"는 필수 입력 누락, 옵션 값은 정해진 문자열 중에서 고른다는 점을 알았다. 처음 쓰는 함수는 help로 첫 번째 인자와 옵션 값을 먼저 확인하는 습관을 들였다.
+
+## Q27. NameError: name 'raw' is not defined
+- **날짜**: 2026-12-17
+- **상황**: 오답 드릴 B3에서 앞 답변의 예시 코드 `pd.to_numeric(raw, errors='coerce')`를 그대로 실행했더니 NameError가 났다.
+- **고민**: 코드가 맞는데 왜 안 되는지 몰랐다.
+- **해결**: `raw`는 설명용 예시에서 만든 변수라 내 노트북에는 없었다. NameError는 "그런 이름의 변수가 아직 없다"는 뜻이므로, 먼저 `raw = pd.Series(['3.5', '측정불가', '4.0'])`로 만들고 실행하거나, 이미 있는 데이터(`sensor['temp']` 등)를 넣으면 된다.
+- **배운 점**: 예시 코드를 가져다 쓸 때는 그 코드가 쓰는 변수가 내 환경에 있는지 먼저 확인해야 한다. NameError = 변수 미정의(또는 그 셀을 아직 실행 안 함)로 바로 진단할 수 있게 됐다.
+
+## Q28. mem.map({...}) 에서 "the first argument must be callable" 에러
+- **날짜**: 2026-12-17
+- **상황**: 오답 드릴 D1에서 level을 숫자로 바꾸려고 `lv_map = mem.map({'level': 0, 'mid': 1, 'high': 2})`라고 썼더니 TypeError가 났다.
+- **고민**: map에 딕셔너리를 넣었는데 왜 안 되는지 몰랐다.
+- **해결**: 두 가지가 틀렸다. ① `map`을 **DataFrame 전체(mem)**에 썼다. DataFrame의 map은 딕셔너리가 아니라 함수(callable)만 받아서 에러가 났다. 딕셔너리로 값을 바꾸는 map은 **열 하나(Series)**에 쓴다: `mem['level'].map(...)`. ② 딕셔너리의 키는 **바꿀 값**이어야 하는데 컬럼 이름 'level'을 넣었다. 'low'가 맞다. 정답: `mem['level'].map({'low': 0, 'mid': 1, 'high': 2})` → 'vip'만 NaN이라 결측 1개.
+- **배운 점**: map의 딕셔너리는 {원래 값: 바꿀 값}이고, 반드시 열(Series)에 쓴다는 규칙을 정리했다. "callable" = 함수를 넣어야 하는 자리라는 에러 메시지 의미도 알게 됐다.
+
+## Q29. 행마다 가장 큰 확률의 번호를 리스트로 구하려면? (np.argmax axis=1)
+- **날짜**: 2026-12-17
+- **상황**: 오답 드릴 E3-1에서 2건의 다중분류 확률 `prob = [[0.10, 0.70, 0.20], [0.60, 0.30, 0.10]]`에 대해 행마다 가장 큰 확률의 번호를 리스트로 답해야 했다.
+- **고민**: argmax를 행마다 적용하는 방법과 리스트로 바꾸는 방법을 몰랐다.
+- **해결**: `np.argmax(prob, axis=1)`은 **행마다**(가로 방향) 가장 큰 값의 위치를 구해 `array([1, 0])`을 준다. `.tolist()`를 붙이면 `[1, 0]` 리스트가 된다. axis를 빼면 표 전체를 한 줄로 펴서 위치 하나(1)만 나오고, `axis=0`이면 열마다 계산된다.
+- **배운 점**: axis=1은 "행마다", axis=0은 "열마다"라는 기준을 확률 배열 예제로 정리했다. 다중분류 예측은 argmax(axis=1) → inverse_transform 순서로 이름까지 바꾼다.
